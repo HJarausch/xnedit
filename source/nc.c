@@ -408,8 +408,8 @@ static void startNewServer(XtAppContext context,
        in commandLine.shell. Moreover, if no server name was specified, it
        may have defaulted to the ClearCase view tag. */
     if (Preferences.serverName[0] != '\0') {
-        strncat(commandLine, " -svrname ", Shell_Len-1);
-        strncat(commandLine, Preferences.serverName, Shell_Len-1);
+        strncat(commandLine, " -svrname ", Shell_Len-1-strlen(commandLine));
+        strncat(commandLine, Preferences.serverName, Shell_Len-1-strlen(commandLine));
     }
     switch (startServer("No servers available, start one? (y|n) [y]: ",
                         commandLine))

@@ -366,7 +366,8 @@ unsigned DialogF(int dialog_type, Widget parent, unsigned n, const char* title,
 	    XtGetValues (dialog, args, argcount);
 	    XmStringGetLtoR (input_string_xms, XmSTRING_DEFAULT_CHARSET,
 		&input_string_ptr);
-	    strncpy (input_string, input_string_ptr, strlen(input_string)-1);  /* This step is necessary */
+            /* there is no easy way to determine the size of input_string */
+	    strcpy (input_string, input_string_ptr);  /* This step is necessary */
 	    XmStringFree(input_string_xms );
             NEditFree(input_string_ptr);
              /* Important! Only intercept unexpected destroy events. */

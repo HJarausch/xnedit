@@ -656,8 +656,8 @@ static void appendToFormat(const char* string)
 {
     char *format = XmTextGetString(etDialog.formatW);
     char *buf = (char*)NEditMalloc(strlen(string) + strlen(format) + 1);
-    strncpy(buf, format, strlen(string)-1 + strlen(format));
-    strncat(buf, string, strlen(string)-1 + strlen(format) - strlen(buf));
+    strncpy(buf, format, strlen(string) + strlen(format));
+    strncat(buf, string, strlen(string) + strlen(format) - strlen(buf));
     XmTextSetString(etDialog.formatW, buf);
     NEditFree(format);
     NEditFree(buf);
